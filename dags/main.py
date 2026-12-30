@@ -40,7 +40,7 @@ with DAG(
     schedule="0 14 * * *",
     catchup=False,
 )as dag:
-    fetch_video_ids = get_video_id("pc build", limit=60)
+    fetch_video_ids = get_video_id("pc build", limit=20)
     fetch_video_stats = get_video_stats(fetch_video_ids)
     write_video_stats = save_to_json(fetch_video_stats)
 
