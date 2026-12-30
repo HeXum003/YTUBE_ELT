@@ -17,20 +17,20 @@ jobs: # Actual tasks to be run, contains a sequence of steps
         steps:
             # github actions provide a build in action called checkout actions, allows acces to code base
             - name: checkout code
-              uses: actions/checkout@v4
+              uses: actions/checkout@v7
             - name: get changed files
               id: changed-files-build
-              uses: tj-actions/changed-files@v45 #prdefined in github actions
+              uses: tj-actions/changed-files@v47 #prdefined in github actions
               with: # only happen if these files are updated/changed
                   files: |
                           Dockerfile
                           requirements.txt
             - name: Set up Docker Buildx
               if: steps.changed-files-build.outputs.any_changed == 'true'
-              uses: docker/setup-build-action@v3 # to rebuild docker image, if some changes happened, prdefined in github actions
+              uses: docker/setup-build-action@v4 # to rebuild docker image, if some changes happened, prdefined in github actions
             - name: log in to DockerHub
               if: steps.changed-files-build.outputs.any_changed == 'true'
-              uses: docker/login-action@v3
+              uses: docker/login-action@v4
               with:
                 username: ${{ vars.DOCKERHUB_USERNAME }}
                 password: ${{ secrets.DOCKERHUB_PASSWORD }}
@@ -69,10 +69,10 @@ jobs: # Actual tasks to be run, contains a sequence of steps
         DOCKERHUB_USERNAME: ${{ vars.DOCKERHUB_USERNAME }}
       steps:
         - name: Checkout code
-          uses: actions/checkout@v4
+          uses: actions/checkout@v7
         - name: Get changed files
           id: changed-files-tests
-          uses: tj-actions/changed-files@v45
+          uses: tj-actions/changed-files@v47
           with:
             files: |
                 dags/**
