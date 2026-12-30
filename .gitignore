@@ -1,0 +1,16 @@
+# Virtual environment
+venv/
+
+# Python bytecode
+__pycache__/
+*.py[cod]
+
+# Secrets and environment variables
+.env
+secrets/
+
+# Airflow logs
+logs/
+
+# IDE settings
+.vscode/
