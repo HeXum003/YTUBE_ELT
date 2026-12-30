@@ -8,7 +8,7 @@ on:
     pull_request:
         branches:
             -main
-    workflow-dispatch: # manual trigerring in github actions UI
+    workflow_dispatch: # manual trigerring in github actions UI
 
 jobs: # Actual tasks to be run, contains a sequence of steps
     # CI Jobs
