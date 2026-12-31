@@ -102,6 +102,7 @@ jobs: # Actual tasks to be run, contains a sequence of steps
           if: steps.changed-files-tests.outputs.any_changed == 'true' || github.event_name == 'workflow_dispatch'
           run: |
             set -e
+            docker compose run --rm airflow-cli airflow dags reserialize
             DAG_NAMES=("produce_json" "update_db" "data_quality")
             for DAG in "${DAG_NAMES[@]}"; do
               docker compose run --rm airflow-cli airflow dags test "$DAG"
