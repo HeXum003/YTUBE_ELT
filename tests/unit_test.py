@@ -31,7 +31,7 @@ def test_dags_integrity(dagbag):
         # DAG IDS : LENGTH OF TASKS IN DAG
         "produce_json" : 4,
         "update_db" : 3,
-        "data_quality" : 3,
+        "data_quality" : 2,
     }
     print("=====================")
     for dag_id, dag in dagbag.dags.items():
