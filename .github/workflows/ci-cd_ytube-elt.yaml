@@ -104,7 +104,7 @@ jobs: # Actual tasks to be run, contains a sequence of steps
             set -e
             DAG_NAMES=("produce_json" "update_db" "data_quality")
             for DAG in "${DAG_NAMES[@]}"; do
-              docker compose run --rm airflow-cli dags test $DAG
+              docker exec -T airflow-worker airflow dags test "$DAG"
             done
         - name: Tear down Docker Compose
           if: steps.changed-files-tests.outputs.any_changed == 'true' || github.event_name == 'workflow_dispatch'
