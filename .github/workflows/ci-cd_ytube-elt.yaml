@@ -101,6 +101,8 @@ jobs: # Actual tasks to be run, contains a sequence of steps
         - name: Run End-to-End DAG Tests
           if: steps.changed-files-tests.outputs.any_changed == 'true' || github.event_name == 'workflow_dispatch'
           run: |
+            set -e
+            DAG_NAMES=("produce_json" "update_db" "data_quality")
             for DAG in "${DAG_NAMES[@]}"; do
               docker compose run --rm airflow-cli dags test $DAG
             done
