@@ -27,7 +27,7 @@ jobs: # Actual tasks to be run, contains a sequence of steps
                           requirements.txt
             - name: Set up Docker Buildx
               if: steps.changed-files-build.outputs.any_changed == 'true' || github.event_name == 'workflow_dispatch'
-              uses: docker/setup-build-action@v3 # to rebuild docker image, if some changes happened, prdefined in github actions
+              uses: docker/setup-buildx-action@v3 # to rebuild docker image, if some changes happened, prdefined in github actions
             - name: log in to DockerHub
               if: steps.changed-files-build.outputs.any_changed == 'true' || github.event_name == 'workflow_dispatch'
               uses: docker/login-action@v4
@@ -77,6 +77,7 @@ jobs: # Actual tasks to be run, contains a sequence of steps
             files: |
                 dags/**
                 include/**
+                tests/**
                 docker-compose.yaml
         - name: Create cookies.txt from GitHub Secret
           if: steps.changed-files-tests.outputs.any_changed == 'true' || github.event_name == 'workflow_dispatch'
